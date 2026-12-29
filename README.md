@@ -2,26 +2,29 @@
 
 Proyecto de construcción del mundo de fantasía de Arja y su atlas geográfico.
 
-## Atlas
+## Atlas — borrador v0.1
 
-El mapa geográfico editable de Azgaar Fantasy Map Generator será la fuente de verdad cartográfica. Las representaciones artísticas son referencias visuales y no fijan por sí solas la geografía canónica.
+![Mapa de biomas de Arja](atlas/exports/arja-v0.1-biomas.png)
 
-| Ruta | Contenido |
-| --- | --- |
-| `atlas/source/` | Archivos editables `.map` de Azgaar. |
-| `atlas/exports/` | Exportaciones PNG, SVG, JSON y GeoJSON. |
-| `world/` | Documentación del mundo y decisiones de diseño. |
-| `assets/` | Referencias e ilustraciones originales. |
+- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.1.map.gz)
+- [Vista de relieve](atlas/exports/arja-v0.1-relieve.jpg)
+- [Vista física](atlas/exports/arja-v0.1-fisico.jpg)
+- [Vista de biomas](atlas/exports/arja-v0.1-biomas.png)
+- [Boceto conceptual original](assets/arja-boceto-original.jpg)
+- [Notas de la versión](atlas/README.md)
+- [Geografía y premisa del mundo](world/geografia.md)
+
+La cartografía es provisional, pendiente de validación. El archivo editable de Azgaar será la fuente de verdad cartográfica una vez aprobada; las ilustraciones son referencias.
 
 ## Flujo de trabajo
 
-1. Editar el mapa en Azgaar, manualmente o mediante el servidor local [mcp-for-Azgaar](https://github.com/aznan-triks/mcp-for-Azgaar).
-2. Guardar una versión editable `.map` y generar las previsualizaciones relevantes.
+1. Editar el mapa en Azgaar, manualmente o mediante [mcp-for-Azgaar](https://github.com/aznan-triks/mcp-for-Azgaar).
+2. Guardar una versión editable y sus previsualizaciones.
 3. Revisar visualmente los cambios antes de incorporarlos al atlas canónico.
 4. Registrar los cambios en Git y conservar las versiones previas en el historial.
 
-Se contempla un visor web en GitHub Pages cuando exista un primer mapa validado. No hay todavía un mapa canónico ni un despliegue web.
+Se contempla un visor web en GitHub Pages; todavía no está desplegado.
 
 ### Compatibilidad
 
-Versión de Azgaar comprobada en el entorno de trabajo: 1.159.0. Servidor MCP comunitario: 1.7.1. La instalación local es reproducible y queda separada de los archivos del mundo.
+Azgaar 1.159.0; servidor MCP comunitario 1.7.1. La instalación local queda separada de los archivos del mundo.
