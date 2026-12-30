@@ -1,3 +1,4 @@
+import { addBiomeDecorations, arjaOcean, clearBiomeDecorations, createArjaCanvas } from "@/arja/biome-style";
 import { addFloatingIslands, clearFloatingIslands } from "@/arja/floating-islands";
 import * as THREE from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
@@ -79,7 +80,7 @@ let Renderer!: THREE.WebGLRenderer,
 // Globe-only shells are never part of `mesh`: surface picking raycasts mesh
 // explicitly, and each shell owns its geometry/material/texture for disposal.
 let globeLight: THREE.DirectionalLight | null = null;
-let globeTextureMode: "satellite" | "map" | null = null;
+let globeTextureMode: "satellite" | "map" | "arja" | null = null;
 let atmosphereMesh: THREE.Mesh<THREE.SphereGeometry, THREE.ShaderMaterial> | null = null;
 let cloudMesh: THREE.Mesh<THREE.SphereGeometry, THREE.MeshPhongMaterial> | null = null;
 
@@ -151,6 +152,7 @@ const stop = () => {
   if (waterMaterial) waterMaterial.dispose();
   if (spotLight?.shadow?.map) spotLight.shadow.map.dispose(); // three keeps the shadow render target on the light
   clearFloatingIslands(scene);
+  clearBiomeDecorations(scene);
   if (scene.background instanceof THREE.Texture) scene.background.dispose();
   ErosionBake.dispose();
   disposeSatelliteTexture();
@@ -344,13 +346,32 @@ const setErosionOctaves = (value: number) => {
 // satellite texture is independent of erosion: it works on both the
 // eroded and the classic mesh
 const toggleSatellite = () => {
-  Options.set(o => (o.app.threeD.satellite = !o.app.threeD.satellite));
+  Options.set(o => {
+    o.app.threeD.satellite = !o.app.threeD.satellite;
+    if (o.app.threeD.satellite) o.app.threeD.arjaStyle = false;
+  });
+  syncTerrainStyle();
+  redraw();
+};
+function syncTerrainStyle() {
   for (const id of ["options3dSatellite", "options3dGlobeSatellite"]) {
     const checkbox = findEl<HTMLInputElement>(id);
     if (checkbox) checkbox.checked = options.app.threeD.satellite;
   }
+  for (const id of ["options3dArja", "options3dGlobeArja"]) {
+    const checkbox = findEl<HTMLInputElement>(id);
+    if (checkbox) checkbox.checked = options.app.threeD.arjaStyle;
+  }
+}
+const toggleArjaStyle = () => {
+  Options.set(o => {
+    o.app.threeD.arjaStyle = !o.app.threeD.arjaStyle;
+    if (o.app.threeD.arjaStyle) o.app.threeD.satellite = false;
+  });
+  syncTerrainStyle();
   redraw();
 };
+const useArjaStyle = () => options.app.threeD.arjaStyle && !options.app.threeD.satellite && !options.app.threeD.wireframe;
 
 const toggleClouds = () => {
   if (!isGlobeView()) return;
@@ -866,14 +887,15 @@ async function buildMesh(build: number, width: number, height: number) {
   // satellite texture is independent of erosion: it replaces the SVG map
   // render entirely, so the render is only loaded when satellite is off
   const useSatellite = Boolean(options.app.threeD.satellite && !isGlobeView() && !options.app.threeD.wireframe);
+  const arja = useArjaStyle();
   if (!options.app.threeD.wireframe && !useSatellite) {
-    const mapTexture = await loadMapTexture();
+    const mapTexture = arja ? new THREE.CanvasTexture(createArjaCanvas(options.app.threeD.resolutionScale)) : await loadMapTexture();
     if (build !== sceneBuild) return mapTexture?.dispose();
     setMapTexture(mapTexture);
   }
 
   if (material) material.dispose();
-  material = new THREE.MeshLambertMaterial();
+  material = new THREE.MeshLambertMaterial({flatShading: arja});
 
   if (options.app.threeD.wireframe) {
     material.wireframe = true;
@@ -989,6 +1011,8 @@ async function buildMesh(build: number, width: number, height: number) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   scene.add(mesh);
+  clearBiomeDecorations(scene);
+  if (arja) addBiomeDecorations(scene,false,s=>erosionBakeActive?ErosionBake.heightAt(s.x,s.y,options.app.threeD.scale):getMeshHeight(pack.cells.g[s.cell]));
   addFloatingIslands(scene,false,pack.markers,width,height,m=>erosionBakeActive?ErosionBake.heightAt(m.x,m.y,options.app.threeD.scale):getMeshHeight(pack.cells.g[m.cell]));
   render();
 
@@ -1043,6 +1067,7 @@ function extendWater(width: number, height: number) {
 
 async function update3dTexture() {
   if (!material || !Renderer) return;
+  if (useArjaStyle()) { redraw(); return; }
   if (options.app.threeD.satellite && erosionBakeData && !isGlobeView() && !options.app.threeD.wireframe) {
     const satelliteTexture = generateSatelliteTexture(Renderer, erosionBakeData, {
       scale: options.app.threeD.scale,
@@ -1056,11 +1081,11 @@ async function update3dTexture() {
   }
 
   const build = sceneBuild;
-  const url = await createMeshTextureUrl();
-  window.setTimeout(() => window.URL.revokeObjectURL(url), 4000);
-  if (build !== sceneBuild) return;
-  setMapTexture(new THREE.TextureLoader().load(url, render));
+  const next = await loadMapTexture();
+  if (build !== sceneBuild) return next?.dispose();
+  setMapTexture(next);
   material.map = texture;
+  render();
 }
 
 async function newGlobe(canvas: HTMLCanvasElement) {
@@ -1141,7 +1166,8 @@ async function paintGlobe(addMesh: boolean, build: number) {
   ctx.canvas.width = width;
   ctx.canvas.height = height;
   const oceanBase = document.getElementById("oceanBase");
-  ctx.fillStyle = (oceanBase && getComputedStyle(oceanBase).fill) || options.app.threeD.waterColor;
+  const arja = useArjaStyle();
+  ctx.fillStyle = arja ? arjaOcean : (oceanBase && getComputedStyle(oceanBase).fill) || options.app.threeD.waterColor;
   ctx.fillRect(0, 0, width, height);
 
   // Bundled transparent polar image. Await its decode BEFORE painting the map,
@@ -1192,6 +1218,7 @@ async function paintGlobe(addMesh: boolean, build: number) {
       disposeSatelliteTexture();
     }
   }
+  if (arja) source = createArjaCanvas(layout.mapWidth);
   if (!source) {
     source = await loadGlobeImage(
       await mapImage("mesh", { noScaleBar: true, fullMap: true, noVignette: true })
@@ -1205,11 +1232,12 @@ async function paintGlobe(addMesh: boolean, build: number) {
   // No await after this point: the old textures remain in use until all of
   // the new ones are ready, then the swap is atomic for the next render.
   setMapTexture(nextTexture);
-  globeTextureMode = usedSatellite ? "satellite" : "map";
+  globeTextureMode = arja ? "arja" : usedSatellite ? "satellite" : "map";
   material.map = texture;
   if (material instanceof THREE.MeshStandardMaterial) {
     material.bumpMap?.dispose();
     material.roughnessMap?.dispose();
+    material.bumpScale = arja ? 0.006 : 0.018;
     material.bumpMap = surface?.bump ?? null;
     material.roughnessMap = surface?.roughness ?? null;
     material.needsUpdate = true; // map defines change the shader program
@@ -1317,6 +1345,8 @@ function addGlobe3dMesh() {
   geometry = new THREE.SphereGeometry(1, 64, 64);
   mesh = new THREE.Mesh(geometry, material);
   scene.add(mesh);
+  clearBiomeDecorations(scene);
+  if (useArjaStyle()) addBiomeDecorations(scene,true,()=>0);
   addFloatingIslands(scene,true,pack.markers,options.map.graph.width,options.map.graph.height,()=>0);
   if (controls?.autoRotate) animate();
   else render();
@@ -1327,6 +1357,8 @@ const renderThrottled = throttle(doWorkOnRender, 200);
 function render() {
   if (!active || !Renderer || !scene || !camera) return;
   Renderer.render(scene, camera);
+  Renderer.domElement.dataset.arjaBiomeDecorations = String(scene.getObjectByName("arja-biome-decorations")?.userData.count ?? 0);
+  Renderer.domElement.dataset.arjaTerrainStyle = useArjaStyle() ? "arja" : options.app.threeD.satellite ? "satellite" : "map";
   Renderer.domElement.dataset.arjaFloatingIslands = String(scene.getObjectByName("arja-floating-islands")?.children.length ?? 0);
   renderThrottled();
 }
@@ -1506,6 +1538,7 @@ export {
   toggleErosion,
   toggleLabels,
   toggleSatellite,
+  toggleArjaStyle,
   toggleSky,
   toggleWireframe,
   update

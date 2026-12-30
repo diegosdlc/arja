@@ -371,6 +371,7 @@ export const optionsSchema = z.strictObject({
       extendedWater: z.boolean(),
       labels3d: z.boolean(),
       satellite: z.boolean(),
+      arjaStyle: z.boolean().default(true),
       clouds: z.boolean().default(false), // maps saved before the globe cloud option remain readable
       wireframe: z.boolean(),
       // the globe texture multiplier is derived from the scale where it is read, never stored

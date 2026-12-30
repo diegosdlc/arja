@@ -67,6 +67,7 @@ const setErosionRiverDepth = (value: number) => loadRenderer().then(m => m.setEr
 const setErosionDetail = (value: number) => loadRenderer().then(m => m.setErosionDetail(value));
 const setErosionOctaves = (value: number) => loadRenderer().then(m => m.setErosionOctaves(value));
 const toggleSatellite = () => loadRenderer().then(m => m.toggleSatellite());
+const toggleArjaStyle = () => loadRenderer().then(m => m.toggleArjaStyle());
 const toggleClouds = () => loadRenderer().then(m => m.toggleClouds());
 const toggleWireframe = () => loadRenderer().then(m => m.toggleWireframe());
 const toggleSky = () => loadRenderer().then(m => m.toggleSky());
@@ -263,6 +264,10 @@ function renderOptionsDialog(): void {
           >
         </div>
 
+        <div data-tip="Arja: illustrated biomes and low-poly vegetation" style="margin: 0.6em 0 0.3em -0.2em">
+          <input id="options3dArja" class="checkbox" type="checkbox" />
+          <label for="options3dArja" class="checkbox-label"><i>Arja · Low-poly</i></label>
+        </div>
         <div
           data-tip="${t("Texture the terrain as a satellite image. Replaces the standard map texture")}"
           style="margin: 0.6em 0 0.3em -0.2em"
@@ -348,6 +353,10 @@ function renderOptionsDialog(): void {
             <option value="8">8x</option>
           </select>
         </div>
+        <div data-tip="Arja: illustrated biomes and low-poly vegetation">
+          <input id="options3dGlobeArja" class="checkbox" type="checkbox" />
+          <label for="options3dGlobeArja" class="checkbox-label"><i>Arja · Low-poly</i></label>
+        </div>
         <div data-tip="Texture the globe with the procedural satellite view">
           <input id="options3dGlobeSatellite" class="checkbox" type="checkbox" />
           <label for="options3dGlobeSatellite" class="checkbox-label"><i>Satellite texture</i></label>
@@ -418,6 +427,8 @@ function renderOptionsDialog(): void {
   ensureEl("options3dErosionRiverDepthRange").addEventListener("change", onChangeErosionRiverDepth);
   ensureEl("options3dErosionRiverDepthNumber").addEventListener("change", onChangeErosionRiverDepth);
   ensureEl("options3dErosionOctaves").addEventListener("change", onChangeErosionOctaves);
+  ensureEl("options3dArja").addEventListener("change", () => void toggleArjaStyle());
+  ensureEl("options3dGlobeArja").addEventListener("change", () => void toggleArjaStyle());
   ensureEl("options3dSatellite").addEventListener("change", onToggleSatellite);
   ensureEl("options3dGlobeSatellite").addEventListener("change", onToggleSatellite);
   ensureEl("options3dGlobeErosion").addEventListener("change", onToggleErosion);
@@ -487,6 +498,8 @@ function updateValues(): void {
   setInput("options3dErosionRiverDepthRange", o.erosionRiverDepth);
   setInput("options3dErosionRiverDepthNumber", o.erosionRiverDepth);
   setInput("options3dErosionOctaves", o.erosionOctaves);
+  setChecked("options3dArja", Boolean(o.arjaStyle && !o.satellite));
+  setChecked("options3dGlobeArja", Boolean(o.arjaStyle && !o.satellite));
   setChecked("options3dSatellite", Boolean(o.satellite));
   setChecked("options3dMeshWireframeMode", Boolean(o.wireframe));
   updateTimeOfDayPreset();

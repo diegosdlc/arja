@@ -10,3 +10,9 @@ npm ci --ignore-scripts
 Construcción de todo el portal: `node scripts/build-pages.mjs` desde la raíz, después de instalar dependencias. Servir la carpeta `_site` a través de HTTP, nunca con file://. La ruta `/atlas/` abre el mapa canónico.
 
 La implementación de las islas flotantes está en `vendor/azgaar/src/arja/`; no altera la información hidrológica. Los iconos de los marcadores se omiten de la textura 3D para evitar duplicados. Las dimensiones y distancia al suelo son provisionales. El modo de editado de Azgaar sigue siendo nativo. Ver documentación de arquitectura y licencias dentro del código vendorizado.
+
+## Estilo visual de Arja
+
+En los ajustes de globo o relieve, activar **Arja · Low-poly** para visualizar la paleta y geometrías por bioma, o desactivarlo para volver al mapa tradicional. El selector Satellite texture conserva la visualización satelital nativa. Los dos estilos son mutuamente excluyentes. El renderizador `src/arja/biome-style.ts` usa una textura de polígonos y geometrías reutilizadas con InstancedMesh, con un límite de 6.500 elementos en relieve y 4.500 en globo. No modifica la geografía ni requiere imágenes externas. Escala artística de la vegetación y paleta provisionales.
+
+Prueba visual reproducible tras compilar y servir `_site`: instalar Chromium con Playwright si es necesario, y ejecutar `node scripts/smoke-atlas-v0.5.mjs` desde la raíz (`ARJA_URL` y `CHROMIUM` opcionales). El script guarda capturas en el directorio de trabajo.

@@ -11,6 +11,7 @@ import { AgentError } from "./types";
 
 export interface View3dArgs {
   mode: "relief" | "globe";
+  arjaStyle?: boolean; // illustrated Arja terrain
   satellite?: boolean; // procedural terrain texture on relief or globe
   erosion?: boolean; // eroded terrain on relief, baked bump detail on globe
   atmosphere?: boolean; // relief: sky/fog; globe: Fresnel halo (default on for globe captures)
@@ -55,6 +56,7 @@ export async function open3d(args: View3dArgs): Promise<Record<string, unknown>>
     t.rotateMesh = 0; // a still picture: no turntable
     t.rotateGlobe = 0;
     t.satellite = args.satellite ?? false;
+    t.arjaStyle = Boolean(args.arjaStyle && !t.satellite);
     t.erosion = args.erosion ?? false;
     t.extendedWater = args.atmosphere ?? (globe ? true : t.extendedWater);
     t.clouds = globe ? (args.clouds ?? false) : false;
@@ -154,6 +156,7 @@ function current3d(): Record<string, unknown> {
   const t = options.app.threeD;
   return {
     satellite: t.satellite,
+    arjaStyle: t.arjaStyle,
     erosion: t.erosion,
     atmosphere: t.extendedWater,
     clouds: t.clouds,

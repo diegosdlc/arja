@@ -1,17 +1,24 @@
-# Atlas de Arja — v0.4
+# Atlas de Arja — v0.5
 
-Proyección equirectangular completa de 360° × 180°, 2048 × 1024 px; semilla 20261230. Conserva el esquema continental de v0.3.
+Proyección equirectangular completa de 360° × 180°, 2048 × 1024 px; semilla 20261230. Actualización exclusivamente visual: conserva íntegramente la geografía de v0.4.
 
 ## Abrir el mapa
 
-Descargar [arja-v0.4.map.gz](source/arja-v0.4.map.gz) y cargarlo en [Azgaar](https://azgaar.github.io/Fantasy-Map-Generator/) mediante Load → Machine. Si la versión no reconoce gzip, descomprimir para cargar el .map. No hace falta instalar el MCP para editar. Activar la capa Markers para mostrar Kafu y los picos flotantes (activada por defecto en el archivo guardado). Guardar bajo una nueva versión.
+Descargar [arja-v0.5.map.gz](source/arja-v0.5.map.gz) y cargarlo en [Azgaar](https://azgaar.github.io/Fantasy-Map-Generator/) mediante Load → Machine. Si la versión no reconoce gzip, descomprimir para cargar el .map. No hace falta instalar el MCP para editar. Activar la capa Markers para mostrar Kafu y los picos flotantes (activada por defecto en el archivo guardado). Guardar bajo una nueva versión.
 
-![Biomas e islas](exports/arja-v0.4-biomas.png)
+![Biomas e islas](exports/arja-v0.5-biomas.png)
 
 - [Relieve cartográfico](exports/arja-v0.4-relieve.png)
 - [Mapa físico e hidrográfico](exports/arja-v0.4-fisico.jpg)
 - [Globo centrado en el mar](exports/arja-v0.4-globo-mar.jpg)
 - [Globo con mallas de islas flotantes](exports/arja-v0.4-globo-islas.jpg)
+
+## Novedades v0.5
+
+- Kafu y los siete picos conservan sus identificadores, tamaño, posición y notas; sus símbolos SVG se redibujan con rellenos planos, colores cartográficos, sombra discreta y sin contorno oscuro. [SVG originales de esta revisión](source/floating-islands/v0.5/).
+- Nuevo modo **Arja · Low-poly** en los ajustes de relieve y globo. Paleta por bioma, facetas, ríos nativos y árboles, coníferas, matorral y rocas instanciados de manera determinista. Puede desactivarse para volver al modo cartográfico o satélite.
+- [Globo low-poly](exports/arja-v0.5-globo.jpg) · [Relieve 3D low-poly](exports/arja-v0.5-relieve-3d.jpg).
+- Validación: los 57 registros del mapa se conservaron byte a byte salvo el JSON de opciones; dentro de este, sólo cambió el contenido de los dos iconos. Carga real en Chromium: 8 islas en 2D y en ambas vistas 3D, 4.500 elementos decorativos en globo y 6.500 en relieve; modo cartográfico nativo sin decoración. TypeScript y compilación Vite correctos. Sin mediciones en tablet física todavía.
 
 ## Geografía e hidrografía
 
@@ -43,6 +50,8 @@ Para reproducir: copiar los TypeScript bajo src/model/physical como arja-heightf
 El [editor adaptado de Arja](../apps/atlas/) representa los ocho marcadores mediante mallas independientes en el globo y el relieve 3D, tanto en el modo satélite del globo como en el relieve cartográfico probado localmente. El editor estándar conserva sólo los marcadores 2D; el complemento anterior queda como antecedente. El mapa subyacente no cambia.
 
 ## Versiones anteriores
+
+- [Mapa v0.4](source/arja-v0.4.map.gz) · [Biomas v0.4](exports/arja-v0.4-biomas.png)
 
 - [Mapa v0.3](source/arja-v0.3.map.gz) · [Biomas v0.3](exports/arja-v0.3-biomas.png) · [Experimento de islas flotantes](experiments/floating-islands/)
 - [Mapa v0.2](source/arja-v0.2.map.gz) · [Biomas v0.2](exports/arja-v0.2-biomas.png)

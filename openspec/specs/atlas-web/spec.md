@@ -18,3 +18,9 @@ La portada enlaza el atlas y reserva un módulo distinto para el lore. Los datos
 
 ### Requisito: publicación
 Un push compila un artefacto estático y sólo main puede publicar el sitio de producción en GitHub Pages. Las ediciones del usuario se guardan mediante las capacidades de guardado y exportación nativas, no escriben directamente en GitHub.
+
+### Requisito: visualización artística de biomas
+El visor DEBE ofrecer un estilo Arja low-poly en relieve y globo, seleccionado por defecto para nuevas preferencias. La textura se deriva de las celdas, altura, biomas y cauces existentes. La decoración se genera de forma determinista con geometrías compartidas y número acotado de instancias. Los modos cartográfico y satélite originales siguen disponibles; el estilo artístico y satélite son excluyentes. Ninguna modalidad DEBE modificar el mapa, el drenaje, los marcadores o los biomas almacenados.
+
+### Escenario: revisar la iconografía de las islas
+Al cargar la v0.5 se conservan los ocho marcadores y sólo cambia el arte SVG de Kafu y los siete picos. Las versiones anteriores siguen accesibles.
