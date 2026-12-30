@@ -2,17 +2,18 @@
 
 Proyecto de construcción del mundo de fantasía de Arja y su atlas geográfico.
 
-## Atlas — borrador v0.2
+## Atlas — borrador v0.3
 
-![Mapa de biomas de Arja](atlas/exports/arja-v0.2-biomas.png)
+![Mapa de biomas de Arja](atlas/exports/arja-v0.3-biomas.png)
 
-- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.2.map.gz)
-- [Vista de relieve](atlas/exports/arja-v0.2-relieve.png)
-- [Vista física e hidrográfica](atlas/exports/arja-v0.2-fisico.jpg)
-- [Vista de biomas](atlas/exports/arja-v0.2-biomas.png)
+- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.3.map.gz)
+- [Vista de relieve](atlas/exports/arja-v0.3-relieve.png)
+- [Vista física e hidrográfica](atlas/exports/arja-v0.3-fisico.jpg)
+- [Vista de biomas](atlas/exports/arja-v0.3-biomas.png)
 - [Boceto conceptual original](assets/arja-boceto-original.jpg)
 - [Notas y validaciones de la versión](atlas/README.md)
 - [Geografía y premisa del mundo](world/geografia.md)
+- [El porteo de las tarascas de Tolias Sol](world/tolias-sol/porteo-tarascas.md)
 
 La cartografía concreta es provisional, pendiente de validación. El archivo editable de Azgaar será la fuente de verdad cartográfica una vez aprobado; las ilustraciones son referencias.
 

@@ -7,12 +7,14 @@ Arja es un planeta pequeño con poca superficie marítima y numerosos lagos de a
 ## Topología planetaria
 
 - El mapa representa la totalidad del planeta. Sus extremos este y oeste son contiguos (el mismo meridiano).
-- El mar ocupa esos extremos y queda dividido en una cuenca al norte y otra al sur por un corredor de tierra ecuatorial. No existe un océano que rodee toda la masa terrestre.
+- Hay un único mar, centrado en el ecuador, que aparece a ambos extremos de la proyección y se estrecha al aproximarse a los polos. No existe un corredor ecuatorial de tierra ni un océano circumpolar.
 - El polo norte corresponde a la Cordillera de Kundora y el polo sur a la Cordillera sin Cumbre.
 
 ## Hidrografía
 
-Una gran vía fluvial navegable conecta el centro de Tolias Sol con Ylkynnys. En el borrador cartográfico v0.2 bordea la Mesa del Pacto por el sur y desemboca en el mar meridional. Los grandes relieves polares y la Mesa alimentan redes de afluentes y lagos de agua dulce que drenan hacia las cuencas marinas. Se mantienen pendientes los nombres, el trazado exacto y los parámetros físicos del río.
+En el centro de Tolias Sol hay una divisoria de aguas donde nacen dos ríos independientes. El gran río oriental conecta el bosque con Ylkynnys, bordea por el sur la Mesa del Pacto y desemboca en la costa oriental del mar. El río occidental fluye en sentido contrario, hasta la costa occidental del mismo mar. En los tramos navegables próximos a esa divisoria, una comunidad de Tolias Sol transporta embarcaciones de un cauce al otro sobre sus tarascas, creando un paso comercial interoceánico en sentido funcional, aunque ambos extremos pertenezcan al mismo mar. Véase [el porteo de las tarascas](tolias-sol/porteo-tarascas.md).
+
+Los grandes relieves polares y la Mesa alimentan redes de afluentes y lagos de agua dulce que drenan hasta el mar. Se mantienen pendientes los nombres, el trazado exacto y los parámetros físicos de los ríos.
 
 ## Regiones
 
@@ -24,7 +26,7 @@ Una gran vía fluvial navegable conecta el centro de Tolias Sol con Ylkynnys. En
 
 ## Pendiente de definir
 
-- Refinamiento de las costas, superficie marítima y distribución de lagos según el borrador v0.2.
+- Refinamiento de las costas, superficie marítima y distribución de lagos según el borrador v0.3.
 - Escala planetaria y distancias.
 - Cuencas fluviales, altitudes, biomas y transiciones climáticas.
 - Fronteras, capitales adicionales y asentamientos.
