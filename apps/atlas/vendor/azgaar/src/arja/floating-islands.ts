@@ -79,3 +79,21 @@ export function addFloatingIslands(scene:THREE.Scene, globe:boolean, markers:Mar
   root.add(island);
  }
 }
+
+// Labels use the actual rendered island, not the heightfield below it.
+// A unique name links an existing cartographic annotation to its island marker.
+export function floatingIslandLabelAnchor(scene: THREE.Scene, text: string, labelHeight: number) {
+  const name = text.trim().normalize("NFC").toLowerCase();
+  if (!name) return undefined;
+  const islands = scene.getObjectByName(groupName)?.children.filter(
+    island => island.name.trim().normalize("NFC").toLowerCase() === name
+  );
+  if (!islands || islands.length !== 1) return undefined;
+  const island = islands[0];
+  const anchor = island.getWorldPosition(new THREE.Vector3());
+  const bounds = new THREE.Box3().setFromObject(island);
+  if (bounds.isEmpty()) return undefined;
+  // Place the bottom edge of the billboard just above the highest canopy/peak.
+  anchor.y = bounds.max.y + labelHeight / 2 + 5;
+  return anchor;
+}

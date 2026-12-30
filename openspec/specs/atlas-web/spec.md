@@ -27,3 +27,8 @@ Al cargar la v0.5 se conservan los ocho marcadores y sólo cambia el arte SVG de
 
 ### Requisito: etiquetas del relieve y vegetación de humedales
 El estilo Arja DEBE mostrar por defecto las anotaciones personalizadas visibles del mapa en la escena de relieve, con contraste y sin oclusión por vegetación; el usuario puede ocultarlas. Los modos nativos conservan su propio ajuste. Las celdas de humedal DEBEN distinguirse visualmente del bosque tropical mediante bosquetes deterministas de copas azul verdoso y marisma abierta entre ellos, sin alterar los biomas ni superar el presupuesto global de instancias. El globo comparte los bosquetes y no se introducen etiquetas nuevas en él.
+
+### Escenario: anclar etiquetas a las islas flotantes
+- CUANDO una anotación cartográfica visible coincide por nombre con una única isla flotante visible en la escena de relieve,
+- ENTONCES el visor DEBE centrar la etiqueta sobre la isla y colocarla por encima del límite superior de su malla en coordenadas 3D, con margen para el texto.
+- Las demás anotaciones mantienen su anclaje al terreno. NO DEBEN generarse nombres ni anotaciones nuevos ni modificarse los datos del mapa.

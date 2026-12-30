@@ -13,6 +13,11 @@ Descargar [arja-v0.5.map.gz](source/arja-v0.5.map.gz) y cargarlo en [Azgaar](htt
 - [Globo centrado en el mar](exports/arja-v0.4-globo-mar.jpg)
 - [Globo con mallas de islas flotantes](exports/arja-v0.4-globo-islas.jpg)
 
+## Revisión visual v0.5.2
+
+- Las anotaciones con nombre coincidente con una única isla flotante visible se anclan sobre la cota superior real de su malla 3D, con margen para el texto. En el mapa actual es Kafu; los picos sin anotación cartográfica no reciben etiquetas nuevas. La etiqueta regional de Yg Gwol Tsung permanece sobre el terreno.
+- [Relieve actualizado](exports/arja-v0.5.2-relieve-3d.jpg). Pruebas unitarias de anclaje y prueba real en Chromium con giro de cámara, 13 etiquetas y 8 islas; TypeScript y compilación correctos. Sin cambios en el mapa editable.
+
 ## Revisión visual v0.5.1
 
 - El relieve low-poly muestra por defecto las 13 anotaciones cartográficas existentes (regiones, ríos, mares y lugares), con halo y sin quedar ocultas por la vegetación. La opción Show labels as sprites permite desactivarlas. El globo conserva su vista sin etiquetas.

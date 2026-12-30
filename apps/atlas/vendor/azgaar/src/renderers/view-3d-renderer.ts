@@ -1,5 +1,5 @@
 import { addBiomeDecorations, arjaOcean, clearBiomeDecorations, createArjaCanvas } from "@/arja/biome-style";
-import { addFloatingIslands, clearFloatingIslands } from "@/arja/floating-islands";
+import { addFloatingIslands, clearFloatingIslands, floatingIslandLabelAnchor } from "@/arja/floating-islands";
 import * as THREE from "three";
 import { MapControls } from "three/addons/controls/MapControls.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -801,8 +801,14 @@ async function createLabels() {
         text:label.text, font:style["font-family"] || "serif", size,
         color:style.fill || "#3e3e4b", quality:4, letterSpacing:Number(label.letterSpacing ?? style["letter-spacing"]) || 0
       });
-      const [x,y,z] = get3dCoords(added.x + (label.dx ?? 0), added.y + (label.dy ?? 0));
-      sprite.position.set(x,y+Math.max(14,size*0.68),z);
+      const islandAnchor = floatingIslandLabelAnchor(scene, label.text, sprite.scale.y);
+      if (islandAnchor) {
+        sprite.position.copy(islandAnchor);
+        sprite.userData.floatingIsland = true;
+      } else {
+        const [x,y,z] = get3dCoords(added.x + (label.dx ?? 0), added.y + (label.dy ?? 0));
+        sprite.position.set(x,y+Math.max(14,size*0.68),z);
+      }
       sprite.size = size;
       sprite.name = label.text;
       // The cartographic annotations should remain legible above the foliage and terrain.
@@ -1381,6 +1387,7 @@ function render() {
   if (!active || !Renderer || !scene || !camera) return;
   Renderer.render(scene, camera);
   Renderer.domElement.dataset.arjaSceneLabels = String(labels.filter(l=>l.visible).length);
+  Renderer.domElement.dataset.arjaFloatingLabels = String(labels.filter(l=>l.userData.floatingIsland).length);
   Renderer.domElement.dataset.arjaWetlandTrees = String(scene.getObjectByName("arja-biome-decorations")?.userData.wetlandTrees ?? 0);
   Renderer.domElement.dataset.arjaBiomeDecorations = String(scene.getObjectByName("arja-biome-decorations")?.userData.count ?? 0);
   Renderer.domElement.dataset.arjaTerrainStyle = useArjaStyle() ? "arja" : options.app.threeD.satellite ? "satellite" : "map";
