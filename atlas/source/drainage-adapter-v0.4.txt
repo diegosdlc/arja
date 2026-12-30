@@ -1,0 +1,34 @@
+Azgaar 1.159.0: import { buildArjaDrainage } from "./arja-drainage";
+In RiverModule.generate after setting Math.random, call if(options.map.seed==="20261230"){this.generateArja();return;}
+Add the following method to RiverModule:
+
+  private generateArja() {
+    const {cells,features}=pack;
+    const d=buildArjaDrainage();
+    cells.r=new Uint16Array(cells.i.length);
+    cells.fl=Uint16Array.from(cells.i,i=>Math.min(65535,d.flux[d.node(i)]||0));
+    cells.conf=new Uint8Array(cells.i.length);
+    pack.rivers=[];
+    for(const f of features) if(f?.type==="lake"){
+      f.inlets=[];delete f.outlet;
+      f.flux=d.flux[d.N+f.i];f.evaporation=0;f.temp=grid.cells.temp[cells.g[f.firstCell]];
+      f.height=d.level[d.N+f.i];f.subtype="freshwater";f.group="freshwater";
+    }
+    for(let k=0;k<d.segments.length;k++){
+      const seg=d.segments[k],id=k+1,source=seg.cells[0],mouth=seg.cells.at(-2)!;
+      const parent=d.assigned[seg.parentNode]||id;
+      for(const n of seg.nodes)if(n<d.N)cells.r[n]=id;
+      const sourceNode=seg.nodes[0],end=seg.parentNode;
+      if(sourceNode>=d.N&&features[sourceNode-d.N]?.type==="lake")features[sourceNode-d.N].outlet=id;
+      if(end>=d.N&&features[end-d.N]?.type==="lake")features[end-d.N].inlets!.push(id);
+      const discharge=Math.min(65535,d.flux[seg.nodes.at(-1)!]);
+      const river={i:id,source,mouth,parent,basin:parent,cells:seg.cells,discharge,length:0,width:0,widthFactor:id===1?2.1:id===2?1.7:0.85,sourceWidth:id<=2?.8:this.getSourceWidth(cells.fl[source]),name:id===1?"Gran río (nombre provisional)":id===2?"Río occidental (nombre provisional)":"",type:"River",group:"regular",tags:id<=2?["navegable","provisional"]:[],lock:id<=2} as River;
+      river.length=this.getApproximateLength(this.addMeandering(river.cells).map(([x,y])=>[x,y]));
+      this.updateWidth(river);
+      pack.rivers.push(river);
+    }
+    for(const river of pack.rivers)river.basin=this.getBasin(river.i);
+    Lakes.cleanupLakeData();
+  }
+
+In Features.defineGroups, skip recomputing lake height from minimum shoreline for seed 20261230; the hydraulic spill stage was assigned by generateArja.

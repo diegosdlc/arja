@@ -7,7 +7,8 @@ Arja es un planeta pequeño con poca superficie marítima y numerosos lagos de a
 ## Topología planetaria
 
 - El mapa representa la totalidad del planeta. Sus extremos este y oeste son contiguos (el mismo meridiano).
-- Hay un único mar, centrado en el ecuador, que aparece a ambos extremos de la proyección y se estrecha al aproximarse a los polos. No existe un corredor ecuatorial de tierra ni un océano circumpolar.
+- Hay un único mar, centrado en el ecuador, que aparece a ambos extremos de la proyección se estrecha en el ecuador y se ensancha hacia las cordilleras polares antes de cerrarse al alcanzar los polos. No existe un corredor ecuatorial de tierra ni un océano circumpolar.
+- El mar contiene cinco archipiélagos provisionales, cada uno con una isla dominante y pequeños islotes; uno se sitúa en el centro del mar, a la altura del ecuador. Nombres, culturas y asentamientos pendientes.
 - El polo norte corresponde a la Cordillera de Kundora y el polo sur a la Cordillera sin Cumbre.
 
 ## Hidrografía
@@ -26,10 +27,10 @@ Los grandes relieves polares y la Mesa alimentan redes de afluentes y lagos de a
 
 ## Pendiente de definir
 
-- Refinamiento de las costas, superficie marítima y distribución de lagos según el borrador v0.3.
+- Refinamiento de las costas, superficie marítima y distribución de lagos según el borrador v0.4.
 - Escala planetaria y distancias.
 - Cuencas fluviales, altitudes, biomas y transiciones climáticas.
 - Fronteras, capitales adicionales y asentamientos.
-- Representación cartográfica de las tierras flotantes y las ciudades itinerantes.
+- Alturas y formas definitivas de Kafu y los picos flotantes (ya representados en el mapa), y representación de las ciudades itinerantes.
 
 La disposición cardinal de las regiones es un requisito. El primer boceto ilustrado no constituye una geografía definitiva.

@@ -2,14 +2,16 @@
 
 Proyecto de construcción del mundo de fantasía de Arja y su atlas geográfico.
 
-## Atlas — borrador v0.3
+## Atlas — borrador v0.4
 
-![Mapa de biomas de Arja](atlas/exports/arja-v0.3-biomas.png)
+![Mapa de biomas de Arja](atlas/exports/arja-v0.4-biomas.png)
 
-- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.3.map.gz)
-- [Vista de relieve](atlas/exports/arja-v0.3-relieve.png)
-- [Vista física e hidrográfica](atlas/exports/arja-v0.3-fisico.jpg)
-- [Vista de biomas](atlas/exports/arja-v0.3-biomas.png)
+- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.4.map.gz)
+- [Vista de relieve](atlas/exports/arja-v0.4-relieve.png)
+- [Vista física e hidrográfica](atlas/exports/arja-v0.4-fisico.jpg)
+- [Vista de biomas](atlas/exports/arja-v0.4-biomas.png)
+- [Globo: mar y archipiélagos](atlas/exports/arja-v0.4-globo-mar.jpg)
+- [Globo: islas flotantes (motor 3D experimental)](atlas/exports/arja-v0.4-globo-islas.jpg)
 - [Boceto conceptual original](assets/arja-boceto-original.jpg)
 - [Notas y validaciones de la versión](atlas/README.md)
 - [Geografía y premisa del mundo](world/geografia.md)

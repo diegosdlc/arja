@@ -1,0 +1,23 @@
+--- a/src/renderers/view-3d-renderer.ts
++++ b/src/renderers/view-3d-renderer.ts
+@@ -1,3 +1,4 @@
++import { addFloatingIslands, clearFloatingIslands } from "./floating-island-preview";
+ import * as THREE from "three";
+ import { MapControls } from "three/addons/controls/MapControls.js";
+ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+@@ -149,6 +150,7 @@
+   if (waterPlane) waterPlane.dispose();
+   if (waterMaterial) waterMaterial.dispose();
+   if (spotLight?.shadow?.map) spotLight.shadow.map.dispose(); // three keeps the shadow render target on the light
++  clearFloatingIslands(scene);
+   if (scene.background instanceof THREE.Texture) scene.background.dispose();
+   ErosionBake.dispose();
+   disposeSatelliteTexture();
+@@ -1327,6 +1329,7 @@
+   geometry = new THREE.SphereGeometry(1, 64, 64);
+   mesh = new THREE.Mesh(geometry, material);
+   scene.add(mesh);
++  addFloatingIslands(scene,true,pack.markers,options.map.graph.width,options.map.graph.height,()=>0);
+   if (controls?.autoRotate) animate();
+   else render();
+ }
