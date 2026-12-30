@@ -24,3 +24,6 @@ El visor DEBE ofrecer un estilo Arja low-poly en relieve y globo, seleccionado p
 
 ### Escenario: revisar la iconografía de las islas
 Al cargar la v0.5 se conservan los ocho marcadores y sólo cambia el arte SVG de Kafu y los siete picos. Las versiones anteriores siguen accesibles.
+
+### Requisito: etiquetas del relieve y vegetación de humedales
+El estilo Arja DEBE mostrar por defecto las anotaciones personalizadas visibles del mapa en la escena de relieve, con contraste y sin oclusión por vegetación; el usuario puede ocultarlas. Los modos nativos conservan su propio ajuste. Las celdas de humedal DEBEN distinguirse visualmente del bosque tropical mediante bosquetes deterministas de copas azul verdoso y marisma abierta entre ellos, sin alterar los biomas ni superar el presupuesto global de instancias. El globo comparte los bosquetes y no se introducen etiquetas nuevas en él.

@@ -13,6 +13,12 @@ Descargar [arja-v0.5.map.gz](source/arja-v0.5.map.gz) y cargarlo en [Azgaar](htt
 - [Globo centrado en el mar](exports/arja-v0.4-globo-mar.jpg)
 - [Globo con mallas de islas flotantes](exports/arja-v0.4-globo-islas.jpg)
 
+## Revisión visual v0.5.1
+
+- El relieve low-poly muestra por defecto las 13 anotaciones cartográficas existentes (regiones, ríos, mares y lugares), con halo y sin quedar ocultas por la vegetación. La opción Show labels as sprites permite desactivarlas. El globo conserva su vista sin etiquetas.
+- Los humedales contienen agrupaciones procedurales de bosque en verde azulado oscuro, con zonas de marisma despejada entre ellas. Se usan exclusivamente celdas clasificadas como humedal, sin modificar los biomas o la hidrografía. Los límites de decoración de la v0.5 se conservan.
+- [Relieve actualizado](exports/arja-v0.5.1-relieve-3d.jpg) · [Globo actualizado](exports/arja-v0.5.1-globo.jpg). Prueba real de Chromium: 13 etiquetas, 8 islas flotantes, 985 árboles de humedal dentro del límite de 6.500 decoraciones en relieve; 675 árboles de humedal dentro de 4.500 en globo. Desactivar etiquetas deja cero sprites; sin errores de aplicación en la prueba. El mapa editable sigue siendo v0.5, sin cambios.
+
 ## Novedades v0.5
 
 - Kafu y los siete picos conservan sus identificadores, tamaño, posición y notas; sus símbolos SVG se redibujan con rellenos planos, colores cartográficos, sombra discreta y sin contorno oscuro. [SVG originales de esta revisión](source/floating-islands/v0.5/).

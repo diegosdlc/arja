@@ -62,7 +62,10 @@ export async function open3d(args: View3dArgs): Promise<Record<string, unknown>>
     t.clouds = globe ? (args.clouds ?? false) : false;
     if (sun) t.sun = sun;
     if (args.scale !== undefined) t.scale = args.scale;
-    if (args.labels !== undefined) t.labels3d = args.labels;
+    if (args.labels !== undefined) {
+      t.labels3d = args.labels;
+      t.arjaLabels = args.labels;
+    }
     if (args.textureResolution !== undefined)
       t.resolutionScale = Math.min(args.textureResolution, config.view3dTextureMax);
   });
@@ -163,7 +166,7 @@ function current3d(): Record<string, unknown> {
     sun: t.sun,
     scale: t.scale,
     textureResolution: t.resolutionScale,
-    labels: t.labels3d
+    labels: t.arjaStyle && !t.satellite ? t.arjaLabels : t.labels3d
   };
 }
 

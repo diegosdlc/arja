@@ -7,8 +7,8 @@ Proyecto de construcción del mundo de fantasía de Arja y su atlas geográfico.
 ![Mapa de biomas de Arja](atlas/exports/arja-v0.5-biomas.png)
 
 - [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.5.map.gz)
-- [Relieve 3D low-poly](atlas/exports/arja-v0.5-relieve-3d.jpg)
-- [Globo low-poly](atlas/exports/arja-v0.5-globo.jpg)
+- [Relieve 3D low-poly](atlas/exports/arja-v0.5.1-relieve-3d.jpg)
+- [Globo low-poly](atlas/exports/arja-v0.5.1-globo.jpg)
 - [Relieve cartográfico v0.4](atlas/exports/arja-v0.4-relieve.png)
 - [Vista física e hidrográfica](atlas/exports/arja-v0.4-fisico.jpg)
 - [Vista de biomas](atlas/exports/arja-v0.5-biomas.png)

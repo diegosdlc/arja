@@ -30,8 +30,42 @@ function random(seed: number) {
     return n / 4294967296;
   };
 }
+// Smooth, seeded patches in map space produce separate swamp groves with exposed
+// marshland between them. The canopy and the ground share the same patch mask.
+function wetlandCanopy(i: number) {
+  const [x, y] = pack.cells.p[i];
+  const spacing = options.map.graph.width / 13;
+  const gx = x / spacing,
+    gy = y / spacing;
+  let strength = 0;
+  for (let dx = -1; dx <= 1; dx++)
+    for (let dy = -1; dy <= 1; dy++) {
+      const cx = Math.floor(gx) + dx,
+        cy = Math.floor(gy) + dy;
+      const rnd = random(Math.imul(cx, 73856093) ^ Math.imul(cy, 19349663) ^ 83241);
+      if (rnd() < 0.25) continue;
+      const px = cx + 0.2 + rnd() * 0.6,
+        py = cy + 0.2 + rnd() * 0.6;
+      const radius = 0.33 + rnd() * 0.23;
+      const dist = Math.hypot((gx - px) / 1.15, (gy - py) * 1.12);
+      strength = Math.max(strength, Math.max(0, 1 - dist / radius));
+    }
+  return strength;
+}
 function biomeFor(i: number): BiomeStyle {
   const biome = pack.cells.biome[i];
+  if (biome === 12) {
+    const canopy = wetlandCanopy(i);
+    if (canopy > 0.1)
+      return {
+        ground:
+          "#" +
+          new THREE.Color("#6b9182").lerp(new THREE.Color("#2e6267"), Math.min(0.6, canopy * 1.15)).getHexString(),
+        vegetation: "broadleaf",
+        density: Math.min(1, 0.82 + canopy * 1.1),
+        foliage: ["#244f54", "#30696d", "#458283", "#669c99"]
+      };
+  }
   return palette[biome] ?? { ground: pack.biomes[biome]?.color ?? "#8b9b76", density: 0 };
 }
 function tone(color: string, shift: number) {
@@ -151,7 +185,7 @@ function samples(globe: boolean): Sample[] {
         x,
         y,
         cell: i,
-        size: ((0.7 + rnd() * 0.65) * w) / 2048,
+        size: (((0.7 + rnd() * 0.65) * w) / 2048) * (cells.biome[i] === 12 && s.vegetation === "broadleaf" ? 1.26 : 1),
         angle: rnd() * Math.PI * 2,
         color: s.foliage[Math.floor(rnd() * s.foliage.length)],
         type: s.vegetation
@@ -232,4 +266,5 @@ export function addBiomeDecorations(scene: THREE.Scene, globe: boolean, heightAt
     [1, 0.5, 0.75]
   );
   root.userData.count = all.length;
+  root.userData.wetlandTrees = all.filter(s => s.type === "broadleaf" && pack.cells.biome[s.cell] === 12).length;
 }

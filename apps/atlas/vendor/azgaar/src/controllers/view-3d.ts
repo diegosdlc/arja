@@ -477,7 +477,7 @@ function updateValues(): void {
   setInput("options3dMeshSkinResolution", o.resolutionScale);
   setInput("options3dGlobeRotationRange", o.rotateGlobe);
   setInput("options3dGlobeRotationNumber", o.rotateGlobe);
-  setChecked("options3dMeshLabels3d", Boolean(o.labels3d));
+  setChecked("options3dMeshLabels3d", Boolean(o.arjaStyle && !o.satellite && !o.wireframe ? o.arjaLabels : o.labels3d));
   setChecked("options3dMeshSkyMode", Boolean(o.extendedWater));
   ensureEl("options3dColorSection").style.display = o.extendedWater ? "block" : "none";
   ensureEl<HTMLInputElement>("options3dGlobeSatellite").checked = Boolean(o.satellite);

@@ -22,6 +22,7 @@ type ThreeDOptions = {
   erosionOctaves: number;
   satellite: boolean;
   arjaStyle: boolean;
+  arjaLabels: boolean;
   clouds: boolean; // optional procedural cloud shell around the globe
 };
 
@@ -79,6 +80,7 @@ export const DEFAULT_THREE_D: ThreeDOptions = {
   labels3d: false,
   satellite: false,
   arjaStyle: true,
+  arjaLabels: true,
   clouds: false,
   wireframe: false,
   resolutionScale: 4096,

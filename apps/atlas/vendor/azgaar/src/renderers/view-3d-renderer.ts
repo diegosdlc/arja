@@ -278,14 +278,11 @@ const toggleSky = () => {
 };
 
 const toggleLabels = () => {
-  Options.set(o => (o.app.threeD.labels3d = !o.app.threeD.labels3d));
-
-  if (options.app.threeD.labels3d) {
-    createLabels().then(() => update());
-  } else {
-    deleteLabels();
-    update();
-  }
+  Options.set(o => {
+    if (useArjaStyle()) o.app.threeD.arjaLabels = !o.app.threeD.arjaLabels;
+    else o.app.threeD.labels3d = !o.app.threeD.labels3d;
+  });
+  redraw();
 };
 
 const toggle3dSubdivision = () => {
@@ -362,6 +359,8 @@ function syncTerrainStyle() {
     const checkbox = findEl<HTMLInputElement>(id);
     if (checkbox) checkbox.checked = options.app.threeD.arjaStyle;
   }
+  const labelsCheckbox = findEl<HTMLInputElement>("options3dMeshLabels3d");
+  if (labelsCheckbox) labelsCheckbox.checked = showSceneLabels();
 }
 const toggleArjaStyle = () => {
   Options.set(o => {
@@ -372,6 +371,7 @@ const toggleArjaStyle = () => {
   redraw();
 };
 const useArjaStyle = () => options.app.threeD.arjaStyle && !options.app.threeD.satellite && !options.app.threeD.wireframe;
+const showSceneLabels = () => useArjaStyle() ? options.app.threeD.arjaLabels : options.app.threeD.labels3d;
 
 const toggleClouds = () => {
   if (!isGlobeView()) return;
@@ -606,42 +606,39 @@ async function newMesh(canvas: HTMLCanvasElement) {
   return true;
 }
 
-function textureToSprite(texture: string, width: number, height: number) {
-  const map = new THREE.TextureLoader().load(texture);
-  map.anisotropy = Renderer.capabilities.getMaxAnisotropy();
-  const material = new THREE.SpriteMaterial({ map });
-
-  const sprite = new THREE.Sprite(material);
-  sprite.scale.set(width, height, 1);
-  sprite.renderOrder = 1;
-  return sprite as LabeledSprite;
-}
-
-async function createTextLabel({ text, font, size, color, quality, letterSpacing }: LabelOptions) {
+function createTextLabel({ text, font, size, color, quality, letterSpacing }: LabelOptions) {
   const lines = text.split("|");
-  const fontSize = size * quality;
-  const lineHeight = fontSize * 1.25;
+  const q = Math.min(quality, 4);
+  const fontSize = Math.max(1, size) * q;
+  const lineHeight = fontSize * 1.24;
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d")!;
   const setFont = () => {
-    context2d.font = `${fontSize}px ${font}`;
-    context2d.letterSpacing = `${letterSpacing * quality}px`;
+    ctx.font = `${fontSize}px ${font}, serif`;
+    ctx.letterSpacing = `${letterSpacing * q}px`;
   };
-
   setFont();
-  context2d.canvas.width = Math.max(1, ...lines.map(line => Math.ceil(context2d.measureText(line).width)));
-  context2d.canvas.height = Math.max(1, Math.ceil(lineHeight * lines.length));
-  context2d.clearRect(0, 0, context2d.canvas.width, context2d.canvas.height);
-
+  const padding = Math.ceil(fontSize * 0.24);
+  canvas.width = Math.max(1, ...lines.map(line => Math.ceil(ctx.measureText(line).width))) + padding * 2;
+  canvas.height = Math.ceil(lineHeight * lines.length) + padding * 2;
   setFont();
-  context2d.fillStyle = color;
+  ctx.fillStyle = color;
+  ctx.strokeStyle = "#eee9d9";
+  ctx.lineWidth = Math.max(2, fontSize * 0.105);
+  ctx.lineJoin = "round";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
   lines.forEach((line, index) => {
-    context2d.fillText(line, 0, fontSize + lineHeight * index);
+    const y = padding + (index + 0.5) * lineHeight;
+    ctx.strokeText(line, canvas.width / 2, y);
+    ctx.fillText(line, canvas.width / 2, y);
   });
-
-  return textureToSprite(
-    context2d.canvas.toDataURL(),
-    context2d.canvas.width / quality,
-    context2d.canvas.height / quality
-  );
+  const map = new THREE.CanvasTexture(canvas);
+  const material = new THREE.SpriteMaterial({map, depthWrite:false});
+  const sprite = new THREE.Sprite(material) as LabeledSprite;
+  sprite.scale.set(canvas.width / q, canvas.height / q, 1);
+  sprite.renderOrder = 1;
+  return sprite;
 }
 
 function get3dCoords(baseX: number, baseY: number) {
@@ -659,7 +656,7 @@ function get3dCoords(baseX: number, baseY: number) {
 
   raycaster.ray.origin.x = x;
   raycaster.ray.origin.z = z;
-  const y = raycaster.intersectObject(mesh)[0].point.y;
+  const y = raycaster.intersectObject(mesh)[0]?.point.y ?? 0;
   return [x, y, z];
 }
 
@@ -741,7 +738,7 @@ async function createLabels() {
     const [x, y, z] = get3dCoords(burg.x, burg.y);
 
     if (Layers.isOn("labels") && !burg.label?.hidden) {
-      const burgSprite = await createTextLabel({ text: burg.label?.text ?? burg.name ?? "", ...burgOptions });
+      const burgSprite = createTextLabel({ text: burg.label?.text ?? burg.name ?? "", ...burgOptions });
 
       burgSprite.position.set(x, y + burgOptions.elevation, z);
       burgSprite.size = burgOptions.size;
@@ -781,12 +778,38 @@ async function createLabels() {
 
       const [x, y, z] = get3dCoords(state.pole![0], state.pole![1]);
       const stateOptions = getStateLabelOptions(state);
-      const stateSprite = await createTextLabel(stateOptions);
+      const stateSprite = createTextLabel(stateOptions);
       stateSprite.position.set(x, y + stateOptions.elevation, z);
       stateSprite.size = stateOptions.size;
 
       labels.push(stateSprite);
       scene.add(stateSprite);
+    }
+  }
+
+  // Hand-placed cartographic annotations (regions, rivers, seas, places).
+  // They are independent of political states and burgs, and constitute Arja's current map labels.
+  if (Layers.isOn("labels")) {
+    for (const added of pack.addedLabels) {
+      const label = added.label;
+      if (label.hidden || !label.text) continue;
+      const group = options.map.labels.groups.find(g => g.name === (label.group || "added"));
+      if (group?.active === false) continue;
+      const style = getGroupStyle({name:label.group || "added",type:"added"}).attrs;
+      const size = Math.max(12, (Number.parseFloat(style["font-size"]) || 18) * (label.fontSize ?? 100) / 100);
+      const sprite = createTextLabel({
+        text:label.text, font:style["font-family"] || "serif", size,
+        color:style.fill || "#3e3e4b", quality:4, letterSpacing:Number(label.letterSpacing ?? style["letter-spacing"]) || 0
+      });
+      const [x,y,z] = get3dCoords(added.x + (label.dx ?? 0), added.y + (label.dy ?? 0));
+      sprite.position.set(x,y+Math.max(14,size*0.68),z);
+      sprite.size = size;
+      sprite.name = label.text;
+      // The cartographic annotations should remain legible above the foliage and terrain.
+      sprite.material.depthTest = false;
+      sprite.renderOrder = 10;
+      labels.push(sprite);
+      scene.add(sprite);
     }
   }
 
@@ -1016,7 +1039,7 @@ async function buildMesh(build: number, width: number, height: number) {
   addFloatingIslands(scene,false,pack.markers,width,height,m=>erosionBakeActive?ErosionBake.heightAt(m.x,m.y,options.app.threeD.scale):getMeshHeight(pack.cells.g[m.cell]));
   render();
 
-  if (options.app.threeD.labels3d) {
+  if (showSceneLabels()) {
     await createLabels();
     render();
   }
@@ -1357,6 +1380,8 @@ const renderThrottled = throttle(doWorkOnRender, 200);
 function render() {
   if (!active || !Renderer || !scene || !camera) return;
   Renderer.render(scene, camera);
+  Renderer.domElement.dataset.arjaSceneLabels = String(labels.filter(l=>l.visible).length);
+  Renderer.domElement.dataset.arjaWetlandTrees = String(scene.getObjectByName("arja-biome-decorations")?.userData.wetlandTrees ?? 0);
   Renderer.domElement.dataset.arjaBiomeDecorations = String(scene.getObjectByName("arja-biome-decorations")?.userData.count ?? 0);
   Renderer.domElement.dataset.arjaTerrainStyle = useArjaStyle() ? "arja" : options.app.threeD.satellite ? "satellite" : "map";
   Renderer.domElement.dataset.arjaFloatingIslands = String(scene.getObjectByName("arja-floating-islands")?.children.length ?? 0);
