@@ -2,19 +2,19 @@
 
 Proyecto de construcción del mundo de fantasía de Arja y su atlas geográfico.
 
-## Atlas — borrador v0.1
+## Atlas — borrador v0.2
 
-![Mapa de biomas de Arja](atlas/exports/arja-v0.1-biomas.png)
+![Mapa de biomas de Arja](atlas/exports/arja-v0.2-biomas.png)
 
-- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.1.map.gz)
-- [Vista de relieve](atlas/exports/arja-v0.1-relieve.jpg)
-- [Vista física](atlas/exports/arja-v0.1-fisico.jpg)
-- [Vista de biomas](atlas/exports/arja-v0.1-biomas.png)
+- [Mapa editable de Azgaar (.map.gz)](atlas/source/arja-v0.2.map.gz)
+- [Vista de relieve](atlas/exports/arja-v0.2-relieve.png)
+- [Vista física e hidrográfica](atlas/exports/arja-v0.2-fisico.jpg)
+- [Vista de biomas](atlas/exports/arja-v0.2-biomas.png)
 - [Boceto conceptual original](assets/arja-boceto-original.jpg)
-- [Notas de la versión](atlas/README.md)
+- [Notas y validaciones de la versión](atlas/README.md)
 - [Geografía y premisa del mundo](world/geografia.md)
 
-La cartografía es provisional, pendiente de validación. El archivo editable de Azgaar será la fuente de verdad cartográfica una vez aprobada; las ilustraciones son referencias.
+La cartografía concreta es provisional, pendiente de validación. El archivo editable de Azgaar será la fuente de verdad cartográfica una vez aprobado; las ilustraciones son referencias.
 
 ## Flujo de trabajo
 

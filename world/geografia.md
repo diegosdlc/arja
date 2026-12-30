@@ -4,6 +4,16 @@
 
 Arja es un planeta pequeño con poca superficie marítima y numerosos lagos de agua dulce.
 
+## Topología planetaria
+
+- El mapa representa la totalidad del planeta. Sus extremos este y oeste son contiguos (el mismo meridiano).
+- El mar ocupa esos extremos y queda dividido en una cuenca al norte y otra al sur por un corredor de tierra ecuatorial. No existe un océano que rodee toda la masa terrestre.
+- El polo norte corresponde a la Cordillera de Kundora y el polo sur a la Cordillera sin Cumbre.
+
+## Hidrografía
+
+Una gran vía fluvial navegable conecta el centro de Tolias Sol con Ylkynnys. En el borrador cartográfico v0.2 bordea la Mesa del Pacto por el sur y desemboca en el mar meridional. Los grandes relieves polares y la Mesa alimentan redes de afluentes y lagos de agua dulce que drenan hacia las cuencas marinas. Se mantienen pendientes los nombres, el trazado exacto y los parámetros físicos del río.
+
 ## Regiones
 
 - **Centro — Mesa del Pacto:** gran meseta donde los cuatro Dioses Jugadores escribieron las reglas del mundo.
@@ -14,7 +24,7 @@ Arja es un planeta pequeño con poca superficie marítima y numerosos lagos de a
 
 ## Pendiente de definir
 
-- Forma de las tierras emergidas, costas, extensión del mar y distribución de lagos.
+- Refinamiento de las costas, superficie marítima y distribución de lagos según el borrador v0.2.
 - Escala planetaria y distancias.
 - Cuencas fluviales, altitudes, biomas y transiciones climáticas.
 - Fronteras, capitales adicionales y asentamientos.
