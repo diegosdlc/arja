@@ -22,8 +22,14 @@ Los grandes relieves polares y la Mesa alimentan redes de afluentes y lagos de a
 - **Centro — Mesa del Pacto:** gran meseta donde los cuatro Dioses Jugadores escribieron las reglas del mundo.
 - **Norte — Kundora:** cordillera y valles donde se asienta el país de Kundora. Su cultura combina influencias del África occidental subsahariana, especialmente del Imperio de Malí, y el solarpunk. Magos y archimagos han desarrollado una tecnología arcana avanzada.
 - **Oeste — Tolias Sol:** gran bosque, con ciudades móviles sobre manadas de tarascas, reptiles gigantes con caparazón. Su cultura se inspira en el folklore brasileño y amazónico.
-- **Sur — Yg Gwol Tsung:** cordillera flotante cuyos picos albergan ciudades sobre la Cordillera sin cumbre. Las ciudades se agolpan alrededor de Kafu, una gran isla rocosa cubierta de una lustrosa jungla donde habitan los Venerables Dragones. Referencia cultural: Imperio mongol.
+- **Sur — Yg Gwol Tsung:** cordillera flotante cuyos picos albergan ciudades sobre la Cordillera sin cumbre. Las ciudades se agolpan alrededor de Kafu, una gran isla rocosa cubierta de una lustrosa jungla donde habitan los Venerables Dragones. Referencia cultural: Japón, especialmente los pueblos emishi del norte de Honshū y del sur de Hokkaidō. Para profundizar en el contexto de Hokkaidō se estudiará también la cultura ainu como referencia diferenciada, sin identificar ambos pueblos. Esta orientación sustituye la inspiración mongola anterior.
 - **Este — Xhaniry:** región pantanosa cuyo centro alberga Ylkynnys, la enorme Ciudad del Crepúsculo.
+
+## Referencias culturales de Yg Gwol Tsung
+
+- Emishi: comunidades históricas del norte del archipiélago japonés; su identificación exacta y su relación con los ainu son cuestiones históricas complejas. Véase [People of the North — A Brief History of Ainu (UCLA)](https://peopleofthenorth.github.io/history/ainu-history/).
+- Contexto de Hokkaidō: [Hokkaido Digital Museum — Okhotsk and Satsumon cultures](https://hokkaido-digital-museum.jp/en/hokkaido/jomon/j-05/).
+- La adaptación de arquitectura, indumentaria, creencias, organización social y nombres a Arja queda pendiente de diseño. Se conservan Kafu, los Venerables Dragones, las ciudades flotantes y la Cordillera sin Cumbre.
 
 ## Pendiente de definir
 
