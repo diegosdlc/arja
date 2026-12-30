@@ -1,0 +1,2 @@
+# Importación inicial
+Delta de la adaptación de Arja y del puente MCP respecto a Azgaar Fantasy Map Generator 1.159.0, commit `27f484f36a7570ca3698c0758f9a751acc0db92d` (MIT). El script `scripts/import-azgaar.sh` verifica ambas sumas SHA-256 y materializa el código en `apps/atlas/vendor/azgaar`. Tras importar y guardar el código en Git, las compilaciones ya no necesitan descargar Azgaar. No contiene mapas ni dependencias de npm.

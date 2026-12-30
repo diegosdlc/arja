@@ -26,7 +26,13 @@ La cartografía concreta es provisional, pendiente de validación. El archivo ed
 3. Revisar visualmente los cambios antes de incorporarlos al atlas canónico.
 4. Registrar los cambios en Git y conservar las versiones previas en el historial.
 
-Se contempla un visor web en GitHub Pages; todavía no está desplegado.
+## Aplicaciones web
+
+- [Portal](apps/portal/) y [atlas web](apps/atlas/), con Azgaar adaptado y compilación para GitHub Pages.
+- [Futuro editor de lore](apps/lore/), con [datos estructurados](data/lore/) separados.
+- [Arquitectura y flujo de publicación](docs/architecture.md).
+
+El atlas abre automáticamente el mapa canónico, con islas flotantes en globo y relieve 3D. Las ediciones del navegador se exportan y versionan en Git.
 
 ### Compatibilidad
 

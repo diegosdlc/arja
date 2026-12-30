@@ -1,0 +1,4 @@
+_site/
+node_modules/
+apps/atlas/vendor/azgaar/dist/
+apps/atlas/vendor/azgaar/dist-electron/

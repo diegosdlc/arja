@@ -40,7 +40,7 @@ Para reproducir: copiar los TypeScript bajo src/model/physical como arja-heightf
 
 ### Visualización 3D de las islas
 
-La capa de marcadores estándar se proyecta en la textura cartográfica del globo y del relieve; el modo satélite no la dibuja. El [complemento local de globo](source/floating-islands/README.md) permite usar mallas flotantes independientes en el globo. No es una función nativa ni está desplegado en un editor web. En esta revisión no se ha integrado el gancho experimental de relieve: la captura de relieve 3D salió negra tanto con el gancho como sin él; el mapa de alturas 2D sí está validado.
+El [editor adaptado de Arja](../apps/atlas/) representa los ocho marcadores mediante mallas independientes en el globo y el relieve 3D, tanto en el modo satélite del globo como en el relieve cartográfico probado localmente. El editor estándar conserva sólo los marcadores 2D; el complemento anterior queda como antecedente. El mapa subyacente no cambia.
 
 ## Versiones anteriores
 

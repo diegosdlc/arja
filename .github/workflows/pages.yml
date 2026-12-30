@@ -1,0 +1,53 @@
+name: Arja web
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Importar fuente fijada (sólo hasta completar la integración inicial)
+        run: |
+          if [ ! -e apps/atlas/vendor/azgaar/package.json ]; then bash scripts/import-azgaar.sh; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: apps/atlas/vendor/azgaar/package-lock.json
+      - name: Instalar dependencias del editor
+        working-directory: apps/atlas/vendor/azgaar
+        run: npm ci --ignore-scripts
+      - name: Compilar web
+        run: node scripts/build-pages.mjs
+      - name: Publicar artefacto de prueba
+        uses: actions/upload-artifact@v4
+        with:
+          name: arja-web
+          path: _site
+          if-no-files-found: error
+      - name: Preparar Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: arja-pages
+      cancel-in-progress: false
+    steps:
+      - name: Desplegar Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
