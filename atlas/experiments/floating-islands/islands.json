@@ -1,0 +1,66 @@
+[
+  {
+    "icon": "custom-55000001",
+    "x": 1024,
+    "y": 772,
+    "size": 128,
+    "name": "Kafu",
+    "note": "Prueba visual: isla flotante selvática de los Venerables Dragones."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 680,
+    "y": 820,
+    "size": 63,
+    "name": "Pico flotante 1 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 788,
+    "y": 773,
+    "size": 76,
+    "name": "Pico flotante 2 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 882,
+    "y": 845,
+    "size": 58,
+    "name": "Pico flotante 3 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 1148,
+    "y": 830,
+    "size": 67,
+    "name": "Pico flotante 4 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 1250,
+    "y": 765,
+    "size": 78,
+    "name": "Pico flotante 5 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 1362,
+    "y": 828,
+    "size": 59,
+    "name": "Pico flotante 6 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  },
+  {
+    "icon": "custom-55000002",
+    "x": 1470,
+    "y": 870,
+    "size": 48,
+    "name": "Pico flotante 7 (prueba)",
+    "note": "Ubicación, forma y tamaño provisionales; no es una elevación del terreno."
+  }
+]
